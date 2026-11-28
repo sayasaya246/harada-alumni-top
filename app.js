@@ -65,7 +65,9 @@ body { font-size:15px } .lead { font-size:14px } .card { padding:12px 14px } .in
 .ptable th.n { background:#EAF6F5 }
 .k { display:inline-block; min-width:1.7em; border-radius:4px; padding:0 3px; font-weight:700; line-height:1.6 }
 @media (max-width:520px){ .wrow { grid-template-columns:1fr; gap:0 } }
-.topbtn { display:flex; align-items:center; justify-content:center; text-align:center; background:#0E7C86; color:#fff; font-weight:900; text-decoration:none; border-radius:14px; padding:16px 18px; font-size:19px; margin:10px 0 4px; box-shadow:0 2px 0 rgba(10,94,105,.25) }
+.topbtn { display:flex; align-items:center; justify-content:center; text-align:center; background:#0E7C86; color:#fff; font-weight:900; text-decoration:none; border-radius:14px; padding:16px 18px; font-size:19px; margin:10px 0 4px; box-shadow:0 2px 0 rgba(10,94,105,.25); animation:topglow 2.4s ease-in-out infinite }
+@keyframes topglow { 0%,100% { box-shadow:0 2px 0 rgba(10,94,105,.25), 0 0 0 0 rgba(14,124,134,.45) } 50% { box-shadow:0 2px 0 rgba(10,94,105,.25), 0 0 0 10px rgba(14,124,134,0) } }
+@media (prefers-reduced-motion: reduce) { .topbtn { animation:none } }
 .topbtn:active { transform:scale(.98) } .topnote { font-size:12.5px; color:#5B7083; text-align:center; margin:0 0 6px }
 .ptable tr.demo td { opacity:.6 } .ptable .sm { font-size:10px; font-weight:400 }
 .ptable th.sat { color:#1F5FA8; background:#E4EEF9 } .ptable th.sun { color:#B3362E; background:#FBE6E3 } .ptable th.party { color:#8A4B12; background:#FCE9C9 }
@@ -383,7 +385,7 @@ function buildHtml(rows, dateStr, only) {
     '<div class="dim"><span>4/8(木)</span><div class="l"></div><span>4/13(火) 5泊6日</span></div></div></div>' +
     '<div class="body"><p class="lead">南の島の風にあたりながら、ゆっくり集まりましょう。このページは、開くたびに最新の回答からグラフを作っています(' + dateStr + ' 現在)。</p>' +
     '<div class="chips">' + chips + '</div>' +
-    '<a class="topbtn" href="' + FORM_URL + '" target="_top">参加する日の予定を入れる（約2分）</a><div class="topnote">まだの方はこちら。締切は 11月30日（仮）です</div>' +
+    '<a class="topbtn" href="' + FORM_URL + '" target="_top">✎ 参加する日の予定を入れる（約2分）</a><div class="topnote">まだの方はこちら。締切は 11月30日（仮）です</div>' +
     (n ?
       '<h2>一人ずつの予定 <em>各日の昼と夜。表は横に動かせます</em></h2>' + personTable_(allPs, ps.length) +
         (allPs.length > ps.length ? '<p class="note">※「架空○さん（見本）」の行は、人が増えるとどう見えるかを見せる見本です（実際の回答ではありません）。本物の回答が1人入るたびに、1行ずつ消えます。</p>' : '')
