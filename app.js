@@ -67,6 +67,7 @@ body { font-size:15px } .lead { font-size:14px } .card { padding:12px 14px } .in
 @media (max-width:520px){ .wrow { grid-template-columns:1fr; gap:0 } }
 .topbtn { display:flex; align-items:center; justify-content:center; text-align:center; background:#0E7C86; color:#fff; font-weight:900; text-decoration:none; border-radius:14px; padding:14px 18px; font-size:17px; margin:10px 0 4px; box-shadow:0 2px 0 rgba(10,94,105,.25) }
 .ptable tr.demo td { opacity:.6 } .ptable .sm { font-size:10px; font-weight:400 }
+.ptable th.sat { color:#1F5FA8; background:#E4EEF9 } .ptable th.sun { color:#B3362E; background:#FBE6E3 } .ptable th.party { color:#8A4B12; background:#FCE9C9 }
 .ptable tfoot td { background:#F6FAFA; font-size:11.5px; line-height:1.5; font-weight:700; border-bottom:0; vertical-align:top }
 `;
 function wavePath(w, y, amp, len, ph, h) {
@@ -323,11 +324,18 @@ function dayCount_(vals) {
     .map(function (o) { return '<span style="color:' + o[2] + '">' + o[0] + c[o[1]] + '</span>'; }).join('<br>');
 }
 // ps は本物の回答のあとに見本の行をつないだ全員。nReal は本物の人数（人数の行は本物だけで数える）
+// 日付の見出しの色：土曜は青、日曜は赤、宴会の日（4/10）はオレンジ
+function dayClass_(d) {
+  if (d === '4/10(土)') return 'party';
+  if (d.indexOf('(土)') >= 0) return 'sat';
+  if (d.indexOf('(日)') >= 0) return 'sun';
+  return '';
+}
 function personTable_(ps, nReal) {
   var h = '<tr><th class="n">名前</th>';
   DAYS.forEach(function (d) {
-    var s = d.replace(/\([^)]*\)/, '');
-    h += '<th>' + s + '<br>昼</th>' + (d === '4/13(火)' ? '' : '<th>' + s + '<br>夜</th>');
+    var c = dayClass_(d);
+    h += '<th class="' + c + '">' + d + '<br>昼</th>' + (d === '4/13(火)' ? '' : '<th class="' + c + '">' + d + '<br>夜</th>');
   });
   h += '</tr>';
   ps.forEach(function (p, pi) {
