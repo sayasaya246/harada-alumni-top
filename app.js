@@ -65,7 +65,7 @@ body { font-size:15px } .lead { font-size:14px } .card { padding:12px 14px } .in
 .ptable th.n { background:#EAF6F5 }
 .k { display:inline-block; min-width:1.7em; border-radius:4px; padding:0 3px; font-weight:700; line-height:1.6 }
 @media (max-width:520px){ .wrow { grid-template-columns:1fr; gap:0 } }
-.topbtn { display:flex; align-items:center; justify-content:center; text-align:center; background:#0E7C86; color:#fff; font-weight:900; text-decoration:none; border-radius:14px; padding:14px 18px; font-size:17px; margin:10px 0 4px; box-shadow:0 2px 0 rgba(10,94,105,.25) }
+.topbtn { display:flex; align-items:center; justify-content:center; text-align:center; background:#fff; color:#0A5E69; border:2px solid #0E7C86; font-weight:900; text-decoration:none; border-radius:14px; padding:14px 18px; font-size:17px; margin:10px 0 4px }
 .ptable tr.demo td { opacity:.6 } .ptable .sm { font-size:10px; font-weight:400 }
 .ptable th.sat { color:#1F5FA8; background:#E4EEF9 } .ptable th.sun { color:#B3362E; background:#FBE6E3 } .ptable th.party { color:#8A4B12; background:#FCE9C9 }
 .ptable tfoot td { background:#F6FAFA; font-size:11.5px; line-height:1.5; font-weight:700; border-bottom:0; vertical-align:top }
